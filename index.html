@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BuxHisob — buxgalteriya xizmatlari</title>
+<meta name="description" content="Buxgalteriya, soliq hisobotlari va moliyaviy maslahat. Biznesingiz hisob-kitobini mutaxassislarga topshiring.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--p:#7000FF;--p2:#5A00D1;--pl:#F1E9FF;--bg:#F5F5F7;--t:#1F2026;--m:#6B6F7B;--w:#fff;--r:20px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--t);background:var(--w);line-height:1.5}
+a{color:inherit;text-decoration:none}
+.c{max-width:1180px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid #ECECF0}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;color:var(--p)}
+.logo i{width:36px;height:36px;border-radius:12px;background:var(--p);display:grid;place-items:center;color:#fff;font-style:normal;font-size:18px}
+.links{display:flex;gap:28px;font-weight:500;color:var(--m)}
+.links a:hover{color:var(--p)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:600 16px Inter,sans-serif;padding:14px 26px;border-radius:14px;background:var(--p);color:#fff;transition:.2s}
+.btn:hover{background:var(--p2);transform:translateY(-1px)}
+.btn.g{background:var(--pl);color:var(--p)}
+.btn.g:hover{background:#E4D6FF}
+.btn.w{background:#fff;color:var(--p)}
+.hero{padding:56px 0 40px}
+.hero .box{background:linear-gradient(135deg,#7000FF 0%,#9B4DFF 60%,#C08BFF 100%);border-radius:32px;padding:64px 56px;color:#fff;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;position:relative;overflow:hidden}
+.hero .box:after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.08);right:-120px;top:-140px}
+.tag{display:inline-block;background:rgba(255,255,255,.18);padding:6px 14px;border-radius:99px;font-size:14px;font-weight:600;margin-bottom:18px}
+h1{font-size:52px;line-height:1.08;font-weight:800;letter-spacing:-.02em;margin-bottom:18px}
+.hero p{font-size:19px;opacity:.9;margin-bottom:30px;max-width:520px}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap}
+.hcard{background:#fff;color:var(--t);border-radius:24px;padding:26px;box-shadow:0 20px 50px rgba(40,0,100,.25);position:relative;z-index:1}
+.hcard h4{font-size:15px;color:var(--m);font-weight:500}
+.hcard .big{font-size:34px;font-weight:800;margin:4px 0 16px}
+.row{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid #F0F0F3;font-size:15px}
+.ok{color:#00A86B;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
+.stat{background:var(--bg);border-radius:var(--r);padding:24px}
+.stat b{display:block;font-size:30px;font-weight:800;color:var(--p)}
+.stat span{color:var(--m);font-size:15px}
+section{padding:56px 0}
+h2{font-size:38px;font-weight:800;letter-spacing:-.02em;margin-bottom:10px}
+.sub{color:var(--m);font-size:18px;margin-bottom:34px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--bg);border-radius:var(--r);padding:28px;transition:.2s}
+.card:hover{background:var(--pl);transform:translateY(-3px)}
+.ic{width:52px;height:52px;border-radius:16px;background:#fff;display:grid;place-items:center;font-size:26px;margin-bottom:18px}
+.card h3{font-size:20px;margin-bottom:8px}
+.card p{color:var(--m)}
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pr{border:2px solid #ECECF0;border-radius:24px;padding:30px;display:flex;flex-direction:column}
+.pr.hot{border-color:var(--p);position:relative}
+.pr.hot:before{content:"Ommabop";position:absolute;top:-13px;left:28px;background:var(--p);color:#fff;font-size:13px;font-weight:700;padding:4px 12px;border-radius:99px}
+.pr h3{font-size:20px}
+.pr .sum{font-size:34px;font-weight:800;margin:12px 0 4px}
+.pr .sum small{font-size:16px;color:var(--m);font-weight:500}
+.pr ul{list-style:none;margin:18px 0 26px;flex:1}
+.pr li{padding:7px 0 7px 28px;position:relative;color:#3A3C45}
+.pr li:before{content:"✓";position:absolute;left:0;color:var(--p);font-weight:800}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+.st{background:var(--bg);border-radius:var(--r);padding:26px}
+.st:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--p);color:#fff;font-weight:800;margin-bottom:16px}
+.st h3{font-size:18px;margin-bottom:6px}.st p{color:var(--m);font-size:15px}
+.faq details{background:var(--bg);border-radius:16px;padding:20px 24px;margin-bottom:10px}
+.faq summary{font-weight:600;font-size:17px;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+.faq summary:after{content:"+";color:var(--p);font-size:22px;line-height:1}
+.faq details[open] summary:after{content:"–"}
+.faq p{color:var(--m);margin-top:10px}
+.cta{background:var(--p);border-radius:32px;padding:56px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.cta h2{margin:0}.cta p{opacity:.85;font-size:18px}
+footer{padding:40px 0;color:var(--m);font-size:15px;border-top:1px solid #ECECF0;margin-top:40px}
+footer .c{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+/* modal */
+.ov{position:fixed;inset:0;background:rgba(20,10,40,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.ov.on{display:flex}
+.md{background:#fff;border-radius:28px;padding:32px;width:100%;max-width:460px;position:relative;max-height:94vh;overflow:auto}
+.md h3{font-size:26px;font-weight:800;margin-bottom:4px}
+.md .x{position:absolute;right:18px;top:16px;background:var(--bg);border:0;width:36px;height:36px;border-radius:50%;font-size:20px;cursor:pointer}
+.f{margin-top:14px}
+.f label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.f input,.f select,.f textarea{width:100%;font:16px Inter,sans-serif;padding:13px 15px;border:1.5px solid #E2E2E8;border-radius:14px;background:var(--bg);outline:0}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--p);background:#fff}
+.hp{position:absolute;left:-9999px}
+.msg{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:15px;display:none}
+.msg.ok{display:block;background:#E6F8F0;color:#00794D}
+.msg.er{display:block;background:#FFEDED;color:#C62828}
+.md .btn{width:100%;margin-top:20px}
+@media(max-width:900px){
+.links{display:none}
+.hero .box{grid-template-columns:1fr;padding:40px 26px}
+h1{font-size:36px}h2{font-size:30px}
+.stats,.steps{grid-template-columns:repeat(2,1fr)}
+.grid,.prices{grid-template-columns:1fr}
+.cta{padding:36px 26px}
+}
+</style>
+</head>
+<body>
+<header><div class="c nav">
+  <a href="#" class="logo"><i>₿</i>BuxHisob</a>
+  <nav class="links"><a href="#xizmatlar">Xizmatlar</a><a href="#narxlar">Narxlar</a><a href="#qanday">Qanday ishlaymiz</a><a href="#savollar">Savollar</a></nav>
+  <button class="btn" data-open>Ro'yxatdan o'tish</button>
+</div></header>
+
+<main>
+<div class="c hero">
+  <div class="box">
+    <div>
+      <span class="tag">🎁 Birinchi oy — 50% chegirma</span>
+      <h1>Buxgalteriyani bizga topshiring, biznesingizga e'tibor qarating</h1>
+      <p>Hisob yuritish, soliq hisobotlari, ish haqi va kadrlar — barchasi bir joyda. Jarima va kechikishlarsiz.</p>
+      <div class="acts">
+        <button class="btn w" data-open>Ro'yxatdan o'tish</button>
+        <a href="#narxlar" class="btn" style="background:rgba(255,255,255,.18)">Narxlarni ko'rish</a>
+      </div>
+    </div>
+    <div class="hcard">
+      <h4>Oylik hisobot holati</h4>
+      <div class="big">Hammasi joyida ✅</div>
+      <div class="row"><span>QQS hisoboti</span><span class="ok">Topshirildi</span></div>
+      <div class="row"><span>Foyda solig'i</span><span class="ok">Topshirildi</span></div>
+      <div class="row"><span>Ish haqi va JShDS</span><span class="ok">Hisoblandi</span></div>
+      <div class="row"><span>Keyingi muddat</span><span>15-sana</span></div>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>500+</b><span>mijoz kompaniya</span></div>
+    <div class="stat"><b>8 yil</b><span>tajriba</span></div>
+    <div class="stat"><b>0</b><span>jarima mijozlarimizda</span></div>
+    <div class="stat"><b>24/7</b><span>onlayn yordam</span></div>
+  </div>
+</div>
+
+<section id="xizmatlar"><div class="c">
+  <h2>Xizmatlarimiz</h2>
+  <p class="sub">YaTT, MChJ va yirik korxonalar uchun to'liq buxgalteriya yordami</p>
+  <div class="grid">
+    <div class="card"><div class="ic">📊</div><h3>Buxgalteriya hisobi</h3><p>Birlamchi hujjatlar, provodkalar va balansni to'liq yuritamiz.</p></div>
+    <div class="card"><div class="ic">🧾</div><h3>Soliq hisobotlari</h3><p>QQS, foyda solig'i, aylanmadan soliq — o'z vaqtida va to'g'ri.</p></div>
+    <div class="card"><div class="ic">👥</div><h3>Ish haqi va kadrlar</h3><p>Oylik hisoblash, JShDS, ijtimoiy soliq va kadrlar hujjatlari.</p></div>
+    <div class="card"><div class="ic">🏢</div><h3>Biznesni ro'yxatdan o'tkazish</h3><p>YaTT va MChJ ochish, ustav va hujjatlarni tayyorlash.</p></div>
+    <div class="card"><div class="ic">🔍</div><h3>Audit va tiklash</h3><p>Eski hisobni tiklaymiz, xatolarni topib tuzatamiz.</p></div>
+    <div class="card"><div class="ic">💬</div><h3>Moliyaviy maslahat</h3><p>Soliq yukini qonuniy kamaytirish bo'yicha maslahatlar.</p></div>
+  </div>
+</div></section>
+
+<section id="narxlar" style="background:var(--bg)"><div class="c">
+  <h2>Narxlar</h2>
+  <p class="sub">Yashirin to'lovlarsiz, oylik obuna</p>
+  <div class="prices">
+    <div class="pr" style="background:#fff"><h3>Start</h3><div class="sum">500 000 <small>so'm/oy</small></div><span style="color:var(--m)">YaTT va kichik biznes uchun</span>
+      <ul><li>Aylanmadan soliq hisoboti</li><li>Oyiga 30 tagacha hujjat</li><li>Telegram orqali yordam</li></ul>
+      <button class="btn g" data-open data-plan="Start">Tanlash</button></div>
+    <div class="pr hot" style="background:#fff"><h3>Biznes</h3><div class="sum">1 500 000 <small>so'm/oy</small></div><span style="color:var(--m)">MChJ uchun to'liq xizmat</span>
+      <ul><li>Barcha soliq hisobotlari</li><li>10 nafargacha xodim ish haqi</li><li>Oyiga 150 tagacha hujjat</li><li>Shaxsiy buxgalter</li></ul>
+      <button class="btn" data-open data-plan="Biznes">Tanlash</button></div>
+    <div class="pr" style="background:#fff"><h3>Premium</h3><div class="sum">Kelishiladi</div><span style="color:var(--m)">Yirik korxonalar uchun</span>
+      <ul><li>Cheklanmagan hujjatlar</li><li>Moliyaviy tahlil va rejalashtirish</li><li>Audit va tekshiruvlarda hamrohlik</li></ul>
+      <button class="btn g" data-open data-plan="Premium">Tanlash</button></div>
+  </div>
+</div></section>
+
+<section id="qanday"><div class="c">
+  <h2>Qanday ishlaymiz</h2>
+  <p class="sub">Boshlash uchun 4 ta oddiy qadam</p>
+  <div class="steps">
+    <div class="st"><h3>Ariza qoldiring</h3><p>Formani to'ldiring — 15 daqiqada qo'ng'iroq qilamiz.</p></div>
+    <div class="st"><h3>Tanishuv</h3><p>Biznesingiz va ehtiyojlaringizni o'rganamiz.</p></div>
+    <div class="st"><h3>Shartnoma</h3><p>Tarifni tanlab, onlayn shartnoma tuzamiz.</p></div>
+    <div class="st"><h3>Ishni boshlaymiz</h3><p>Hisobotlar va soliqlar endi bizning zimmamizda.</p></div>
+  </div>
+</div></section>
+
+<section id="savollar"><div class="c faq">
+  <h2>Ko'p beriladigan savollar</h2>
+  <p class="sub">Javob topmasangiz — ariza qoldiring</p>
+  <details><summary>Hujjatlarni qanday topshiraman?</summary><p>Telegram, e-mail yoki elektron hujjat aylanishi tizimlari orqali — sizga qulay usulda.</p></details>
+  <details><summary>Xato tufayli jarima chiqsa-chi?</summary><p>Bizning aybimiz bilan yuzaga kelgan jarimalarni shartnoma asosida o'zimiz qoplaymiz.</p></details>
+  <details><summary>Boshqa buxgalterdan o'tsam bo'ladimi?</summary><p>Albatta. Ishni qabul qilib olamiz va kerak bo'lsa avvalgi davr hisobini tiklaymiz.</p></details>
+  <details><summary>Shartnomani bekor qilish mumkinmi?</summary><p>Ha, istalgan vaqtda 30 kun oldin ogohlantirgan holda.</p></details>
+</div></section>
+
+<div class="c"><div class="cta">
+  <div><h2>Bepul konsultatsiya oling</h2><p>Ariza qoldiring — mutaxassisimiz siz bilan bog'lanadi</p></div>
+  <button class="btn w" data-open>Ro'yxatdan o'tish</button>
+</div></div>
+</main>
+
+<footer><div class="c">
+  <span>© 2026 BuxHisob. Barcha huquqlar himoyalangan.</span>
+  <span>📞 +998 90 000 00 00 · Toshkent</span>
+</div></footer>
+
+<div class="ov" id="ov"><div class="md" role="dialog" aria-modal="true">
+  <button class="x" id="cls" aria-label="Yopish">×</button>
+  <h3>Ro'yxatdan o'tish</h3>
+  <p style="color:var(--m)">Ma'lumotlaringizni qoldiring, tez orada bog'lanamiz.</p>
+  <form id="frm">
+    <div class="f"><label>Ismingiz *</label><input name="name" required maxlength="80" placeholder="Ism Familiya"></div>
+    <div class="f"><label>Telefon raqam *</label><input name="phone" required maxlength="20" placeholder="+998 90 123 45 67" inputmode="tel"></div>
+    <div class="f"><label>Kompaniya nomi</label><input name="company" maxlength="100" placeholder="MChJ / YaTT"></div>
+    <div class="f"><label>Tarif</label><select name="plan"><option>Aniqlanmagan</option><option>Start</option><option>Biznes</option><option>Premium</option></select></div>
+    <div class="f"><label>Izoh</label><textarea name="comment" rows="3" maxlength="500" placeholder="Qanday yordam kerak?"></textarea></div>
+    <input class="hp" name="website" tabindex="-1" autocomplete="off">
+    <button class="btn" type="submit" id="sb">Yuborish</button>
+    <div class="msg" id="msg"></div>
+  </form>
+</div></div>
+
+<script>
+const ov=document.getElementById('ov'),frm=document.getElementById('frm'),msg=document.getElementById('msg'),sb=document.getElementById('sb');
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{
+  if(b.dataset.plan)frm.plan.value=b.dataset.plan;
+  msg.className='msg';ov.classList.add('on');frm.name.focus();
+}));
+const close=()=>ov.classList.remove('on');
+document.getElementById('cls').onclick=close;
+ov.addEventListener('click',e=>{if(e.target===ov)close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+frm.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const data=Object.fromEntries(new FormData(frm));
+  if(data.phone.replace(/\D/g,'').length<9){msg.className='msg er';msg.textContent='Telefon raqamni to\'g\'ri kiriting';return}
+  sb.disabled=true;sb.textContent='Yuborilmoqda...';
+  try{
+    const r=await fetch('/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(j.error||'Xatolik');
+    msg.className='msg ok';msg.textContent='Rahmat! Arizangiz qabul qilindi. Tez orada bog\'lanamiz.';frm.reset();
+  }catch(err){msg.className='msg er';msg.textContent='Yuborib bo\'lmadi. Keyinroq qayta urinib ko\'ring.'}
+  sb.disabled=false;sb.textContent='Yuborish';
+});
+</script>
+</body>
+</html>
